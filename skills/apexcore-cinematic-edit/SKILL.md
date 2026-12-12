@@ -148,8 +148,18 @@ Send the MP4, a beat-sheet notes file, and an asset pack (the stills, the mockup
 Always include:
 - **Post caption** for TikTok and Instagram: a hook line, 2–4 short lines of the idea in his voice, one CTA
   (follow for Part 2 / save this), then the hashtags from his script.
-- **Cover prompt** for a 9:16 cover: Peter (or his silhouette) plus the strongest metaphor, one big italic
-  key phrase with space for it in the top third, ApexCore navy and gold, and no fake UI or numbers.
+- **Cover**, built from Peter's own footage (he asked for this on 2026-12-12; his own covers use his photo):
+  1. Make 1 fps contact sheets of the clips; pick a frame with eye contact, open mouth and a gesture that says the
+     title (v4: both palms up, "hold on" for *Don't automate yet*). Check neighbouring frames for sharp hands.
+  2. `python tools/py/cutout.py <clip> <seconds> peter_cut.png` (rembg, birefnet-portrait, alpha matting).
+  3. Render `tools/templates/cover.html?peter=…&l1=&l2=&key=&sub=&subkey=` at 1080x1920 with deviceScaleFactor 2.
+     Layout: headline in the top third (white Montserrat Black italic, key word in a gold box between gold bars),
+     a blue-bordered subline pill, Peter full-width so his hands meet the frame edges (never a hard cut-off edge
+     mid-frame), a blue rim glow, the honest sample-chat phone *behind* his raised hand, and the bottom band with
+     the logo tile exactly as supplied + "APEX CORE BUILDS / YOUR BRAND. PEAK LEVEL.".
+  4. Check the Instagram grid crop (centre 1080x1440, y 240–1680): headline, face and phone must all be in it.
+  Never a generated face, a real app's logo on the phone, or a fake success state ("Status: tracking") on the cover.
+  Still give a **cover prompt** too, for when he wants to generate one himself.
 - Flags: length, credits used, which visuals are AI or sample, and the lines left out.
 
 Nothing is posted or scheduled. Peter reviews first.
