@@ -17,7 +17,7 @@ for i,(n,a,b) in enumerate(B,1):
     fc.append(f"[{last}][b{i}]overlay=enable='between(t,{a},{b-0.001})':eof_action=pass[s{i}]"); last=f"s{i}"
 k=len(B)+1
 inp+=["-framerate","30","-start_number","0","-i",f"{V}/overlay/f%05d.png"]
-fc.append(f"[{last}][{k}:v]overlay=eof_action=pass:format=auto,noise=alls=5:allf=t,format=yuv420p,trim=duration={MAIN}[v]")
+fc.append(f"[{last}][{k}:v]overlay=eof_action=pass:format=auto,noise=alls=5:allf=t,format=yuv420p,trim=end_frame={round(MAIN*30)}[v]")
 m,s=k+2,k+3
 AFC=[];AFC.append(f"[0:a]volume=0.7,highpass=f=80,acompressor=threshold=0.08:ratio=3:attack=5:release=120:makeup=1.6,aresample=48000,apad,atrim=duration={TOT},asplit=2[vo][sc]")
 AFC.append(f"[1:a]aresample=48000,volume='if(lt(t,24),0.45,if(lt(t,30),0.45-(t-24)/6*0.32,if(lt(t,152),0.13,if(lt(t,156),0.13+(t-152)/4*0.27,0.40))))':eval=frame,afade=t=in:d=0.4,afade=t=out:st={TOT-1.2}:d=1.2,atrim=duration={TOT}[mu]")

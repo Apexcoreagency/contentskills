@@ -14,8 +14,8 @@ for i,p in enumerate(P):
     if PUNCH.get(p["tag"])==1 or (alt and p["tag"] not in PUNCH): z*=1.12
     if p["tag"]=="hook": z,bias=1.1,1.0
     if p["tag"]=="hookq": z,bias=1.45,0.9
-    D=p["out"]-p["in"]
-    inputs+=["-ss",f"{p['in']:.4f}","-t",f"{D:.4f}","-i",f"{WORK}/src/clip_{p['clip']}.mp4"]
+    D=round((p["out"]-p["in"])*30)/30  # whole frames, so video, audio and captions stay in sync
+    inputs+=["-ss",f"{p['in']:.4f}","-t",f"{D+0.2:.4f}","-i",f"{WORK}/src/clip_{p['clip']}.mp4"]
     zt=f"{z:.3f}"
     fc.append(f"[{i}:v]setpts=PTS-STARTPTS,crop=w='iw/{zt}':h='ih/{zt}':x='(iw-ow)/2':y='(ih-oh)*{bias}',scale=1080:1920,setsar=1,fps=30,tpad=stop_mode=clone:stop=3,trim=end_frame={round(D*30)},format=yuv420p[v{i}];"
               f"[{i}:a]asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.012,afade=t=out:st={D-0.02:.3f}:d=0.02[a{i}]".replace('afade=t=in','apad,atrim=end='+f'{D:.4f}'+',afade=t=in'))

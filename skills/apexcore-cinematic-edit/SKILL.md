@@ -75,6 +75,24 @@ that builds and drops. Re-create the techniques in ApexCore's own colours and as
 - Collage name tag: letter tiles in white, navy, gold, blue and paper colours, mixed fonts (Montserrat 900, DejaVu
   Serif, JetBrains Mono, Caveat), rotated ±6°, popping in 50 ms apart with paper-rustle SFX.
 
+## 3b. Bold colourful captions (v5, `templates/overlay_bold.html` + `py/groups_bold.py`)
+
+Peter asked for "bold and colorful" captions on v5 ("Stop collecting AI tools", 2026-12-12). Use this style whenever
+he asks for bold or colourful captions, and offer it as the alternative to the italic style in section 3.
+- Phrases of at most 3 words (a dangling stopword merges into its neighbour). Uppercase Montserrat 900, 84 px, white with
+  a 12 px navy stroke (`paint-order: stroke fill`) and a hard 8 px drop shadow.
+- Every word pops in on its own timestamp: scale 0.4→1 with a back-ease overshoot, a 26 px rise, 0.2 s. The word being
+  spoken turns gold (karaoke). Blue on white cards.
+- The key word sits in a coloured box, Montserrat 900 italic 100 px, rotated −2°, the box wiping in left to right:
+  **gold box + navy text** for hero words (boring, Skill, Master, AUTOMATE, one), **blue box + white text** for
+  the idea words (Claude, copy, paste, week, task), **red box + white text** for the problem words (bookmarking,
+  collecting, hundreds, 20, 100). A key word with no colour is gold text, no box. Phrases with no real key word have no box.
+- Phrase centre y = 1400, y = 960 on cards (104 px, key 126 px). When a card cuts in, hide any phrase that started
+  before it.
+- Extra layers in the same overlay: a red hook tag at the top for the first 4 s (the on-screen hook from his script),
+  giant outlined background words over B-roll (TIME, HUNDREDS, 1 MONTH), a "Stay to the end → the result" progress bar
+  when he says it, and for the CTA a "Comment 'AUTOMATE'" pill plus a comment box that types the keyword.
+
 ## 4. Metaphor B-roll stills (`templates/still.html`)
 
 - Generate them yourself (Peter wants the visuals generated, not stock he has to find). Prompt pattern: *"Cinematic
@@ -166,7 +184,30 @@ Nothing is posted or scheduled. Peter reviews first.
 
 ## 10. Improve next time (backlog)
 
-- Hide the previous phrase the moment a card cuts in (it lingered about 3 frames in v4).
 - Make a second, 60–90 s cut for short-form when the full cut runs past 2 minutes.
-- A water-drop animation on the tap still. Giant translucent background words on 1–2 key lines.
+- A water-drop animation on the tap still.
 - Raise the hook music a little: the generated intro was very quiet under the voice.
+- Caption sound: a soft tick on each key-word box was left out of v5. Try it quietly.
+
+## 11. What changed in v5 ("Stop collecting AI tools", 2026-12-12)
+
+- **Bold colourful captions** (section 3b).
+- **Several mockup scenes in one page** (`templates/scenes_v5.html#scene=…`): a Saved grid that fills with
+  bookmarks and then shows "NOT OPENED"; three customers asking the same question → rows pasted into a sheet; steps
+  that sort into "needs a human brain" / "just copy & paste" on his exact words (cue times in the hash: `L1`, `R1`);
+  16 tool names flying away → ONE TOOL; a chat drafting a reply; a Mon–Sun tracker → week 2; collector vs builder.
+  Every one carries a small "Illustration" / "Sample data" label. Time every pop to the word that triggers it.
+- **Split pieces at internal pauses** (`py/split_pauses.py`) before captions: a pause over 0.4 s inside a kept range
+  becomes a cut. Give each word to the segment that holds its midpoint, or words get doubled or lost.
+- **A second transcription pass with `medium.en`** for names and odd words (it fixed Claude, AUTOMATE, "orders").
+- **Level each clip's voice before the mix.** Peter's clips came in between −25.8 and −10.4 LUFS. Measure each clip with
+  `ebur128` and apply a per-piece gain in the voice chain (a `volume='if(lt(t,…),…)':eval=frame` step) before the
+  compressor and the final loudnorm.
+- **Whole-frame pieces.** `py/aroll.py` now rounds every piece to whole frames for both video and audio. Unrounded
+  pieces made the A-roll 7 frames longer than the caption timeline, and the captions ran up to 0.29 s early by the end.
+  Check sync by transcribing the finished A-roll and comparing word times with `groups.json` (median within ±0.03 s).
+  `compose.py` trims the main video with `end_frame`, not `duration`.
+- **The end card text matches the video's CTA** (`templates/endcard.html`: v5 = "Pick one tool. Master it." +
+  "Comment 'AUTOMATE' ↓"). Don't reuse the last video's end card.
+- **Covers:** Peter prefers to make his own covers in ChatGPT from his photo. Lead with a paste-ready ChatGPT cover
+  prompt; build one from his frame only when he asks.
