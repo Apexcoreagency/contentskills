@@ -20,6 +20,15 @@ The practical playbook — which workflow to use, the footage edit step by step,
 loop, how to look at results, pitfalls, every command — is `skills/make-video/SKILL.md` (a plain Markdown
 file; agents other than Claude Code should open it directly). Read it before making or changing a video.
 
+## Apex Core Builds house rules (this fork)
+
+This fork belongs to Peter (Apex Core Builds). For his talking-head content, the approved edit is the **cinematic
+pattern** in `skills/apexcore-cinematic-edit/SKILL.md` (approved 2026-12-12): every distinct line he said in
+story order, kinetic italic key-word captions, black/white type cards, monochrome metaphor B-roll, realistic
+phone/laptop mockups, a generated score fitted to the cut, plus a post caption and a cover prompt. Brand assets and
+rules are in `brand/apexcore/` (use the logo exactly as supplied). Reusable B-roll is in `library/apexcore/broll/`.
+Improve the pattern with each video and record what changed. Never post or schedule anything: Peter reviews first.
+
 ## "Set me up" and "open my dashboard" (beginners)
 
 The user may not know what a terminal, Homebrew, npm or Node is. Never ask them to type a command; do it for them

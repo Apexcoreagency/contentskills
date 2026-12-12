@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><style>
+html,body{background:#000}
+#bg{position:absolute;inset:-60px;background:url(../../../../library/apexcore/broll/notebook.jpg) center/cover;filter:blur(26px) brightness(.32) saturate(.5)}
+#glow{position:absolute;left:540px;top:640px;width:1200px;height:900px;margin:-450px -600px;background:radial-gradient(ellipse,rgba(2,114,252,.22),rgba(0,0,0,0) 62%)}
+#stage{position:absolute;inset:0;perspective:2400px}
+#lap{position:absolute;left:50%;top:330px;width:1000px;margin-left:-500px;transform-style:preserve-3d;transform-origin:50% 100%}
+#lid{position:relative;width:1000px;height:640px;border-radius:30px 30px 8px 8px;background:linear-gradient(180deg,#2d2f34,#121316);padding:22px 22px 30px;box-sizing:border-box;
+ box-shadow:0 0 0 2px #3c3e44 inset,0 40px 90px rgba(0,0,0,.7)}
+#scr{position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;background:#111}
+#bar{height:30px;background:#202124;display:flex;align-items:center;gap:8px;padding:0 12px}
+#bar i{width:11px;height:11px;border-radius:50%;display:block}
+#bar span{margin-left:16px;flex:1;height:18px;border-radius:9px;background:#2f3033;color:#9aa0a6;font:500 11px Int,Inter;display:flex;align-items:center;padding-left:12px}
+#vid{position:relative;width:100%;height:calc(100% - 30px);overflow:hidden}
+#fr{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
+#dim{position:absolute;inset:0;background:#000;opacity:0}
+#cam{position:absolute;top:8px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 2px #1d1e22}
+#base{position:relative;width:1100px;height:34px;margin-left:-50px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,#5a5d64,#2a2b30 40%,#111214);box-shadow:0 30px 60px rgba(0,0,0,.8)}
+#base::before{content:"";position:absolute;top:0;left:50%;width:160px;height:12px;margin-left:-80px;border-radius:0 0 12px 12px;background:#1e1f23}
+#glare{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%);pointer-events:none}
+#note{position:absolute;left:0;right:0;top:1080px;text-align:center;color:rgba(255,255,255,.4);font:500 18px Int,Inter;letter-spacing:.08em;text-transform:uppercase}
+</style></head><body>
+<div id="bg"></div><div id="glow"></div>
+<div id="stage"><div id="lap"><div id="lid"><div id="cam"></div><div id="scr">
+ <div id="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>localhost:5678 / workflow / Map the Flow First</span></div>
+ <div id="vid"><img id="fr"><div id="dim"></div></div><div id="glare"></div>
+</div></div><div id="base"></div></div></div>
+<div id="note">Real n8n workflow · sample data</div>
+<script src="../ease.js"></script><script>
+const q=new URLSearchParams(location.hash.slice(1));
+const FR=q.get('frames')||'frames', src0=+q.get('src'), D=+q.get('dur'), dimAt=+(q.get('dim')||99), zx=+(q.get('zx')||0.5), zy=+(q.get('zy')||0.5), z1=+(q.get('z')||1);
+const fr=document.getElementById('fr'), $=id=>document.getElementById(id);
+let cur=-1;
+window.render=t=>{
+  const x=E(seg(t,0,D));
+  $('lap').style.transform=`translateY(${30-30*E(seg(t,0,0.5))}px) rotateX(${10-6*x}deg) rotateY(${6-8*x}deg) scale(${0.96+0.06*x})`;
+  $('bg').style.transform=`scale(${1.05+0.04*x})`;
+  const z=1+(z1-1)*E(seg(t,0.3,D)); fr.style.transform=`translate(${-zx*(z-1)*100}%,${-zy*(z-1)*100}%) scale(${z})`;
+  $('dim').style.opacity=0.8*E(seg(t,dimAt,dimAt+0.6));
+  $('note').style.opacity=0.9*E(seg(t,0.4,0.9));
+  const n=Math.min(803,Math.max(1,Math.round((src0+t)*30)+1));
+  if(n!==cur){cur=n;window.busy=true;fr.onload=()=>{window.busy=false};fr.src=FR+'/d'+String(n).padStart(4,'0')+'.jpg'}
+};
+</script></body></html>
