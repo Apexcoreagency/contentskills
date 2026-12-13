@@ -24,7 +24,7 @@ AFC.append(f"[1:a]aresample=48000,volume='if(lt(t,24),0.45,if(lt(t,30),0.45-(t-2
 AFC.append("[mu][sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=400:makeup=1[mud]")
 AFC.append(f"[2:a]aresample=48000,volume=0.9[fx]")
 AFC.append("[vo][mud][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
-out=sys.argv[1] if len(sys.argv)>1 and sys.argv[1].endswith(".mp4") else f"{R}/out/dont-automate-yet_v4.mp4"
+out=next((a for a in sys.argv[1:] if a.endswith(".mp4")), f"{R}/out/dont-automate-yet_v4.mp4")  # any arg ending .mp4, so "novideo out.mp4" works too
 T=f"{R}/edit"
 if "noaudio" not in sys.argv:
     subprocess.run(["ffmpeg","-v","error","-y","-i",f"{R}/edit/aroll.mov","-i",f"{R}/audio/music_v4.wav","-i",f"{R}/audio/sfx_v4.wav","-filter_complex",";".join(AFC),"-map","[a]","-c:a","pcm_s16le",f"{T}/mix.wav"],check=True)

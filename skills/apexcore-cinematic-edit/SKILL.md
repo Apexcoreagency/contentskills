@@ -1,6 +1,6 @@
 ---
 name: apexcore-cinematic-edit
-description: Use when editing Peter's (Apex Core Builds) talking-head clips into a full "Cinematic Story" video — all of his lines in story order, kinetic italic key-word captions, black/white type cards, monochrome metaphor B-roll, realistic phone/laptop mockups, a generated music score fitted to the cut, and a post caption plus cover prompt. Approved by Peter on 2026-12-12 as the way to edit his content.
+description: Use when editing Peter's (Apex Core Builds) talking-head clips into a full "Cinematic Story" video — all of his lines in story order, kinetic italic key-word captions, black/white type cards, real-photo B-roll from Pexels (never flat drawings), realistic phone/laptop mockups, a generated music score fitted to the cut, and a post caption plus cover prompt. Approved by Peter on 2026-12-12 as the way to edit his content.
 ---
 
 # ApexCore cinematic edit (approved pattern)
@@ -93,9 +93,28 @@ he asks for bold or colourful captions, and offer it as the alternative to the i
   giant outlined background words over B-roll (TIME, HUNDREDS, 1 MONTH), a "Stay to the end → the result" progress bar
   when he says it, and for the CTA a "Comment 'AUTOMATE'" pill plus a comment box that types the keyword.
 
-## 4. Metaphor B-roll stills (`templates/still.html`)
+## 4. B-roll: real photos from Pexels (house rule since 2026-12-13)
 
-- Generate them yourself (Peter wants the visuals generated, not stock he has to find). Prompt pattern: *"Cinematic
+**Always use real Pexels photos for B-roll and cutaway scenes**, until Peter names a better tool that can also
+generate video. On v6 he rejected flat drawn/vector illustration scenes ("I don't really like it… a realistic deal")
+and chose Pexels. Never draw people or places as flat illustrations again.
+- Find photos yourself: web search limited to `pexels.com` with plain descriptions ("pexels photo waiter writing order
+  on notepad"). The photo ID is the number at the end of each `pexels.com/photo/<slug>-<ID>/` link. Peter does not need
+  an account or API key.
+- Download with `python tools/py/pexels_get.py <dir> <ID>…` (full size, h=2200) and read the `_sheet.jpg` contact sheet
+  to choose. Needs `images.pexels.com` on the network allowlist (Peter's Default cloud environment has it).
+- Check every pick up close: **no readable brand logos or chain menus** (v6 dropped a Jollibee counter and a
+  McDonald's front), people not shown in a bad light, and the action matches the exact words.
+- Build the scenes with `tools/templates/photos.html` (section 12): photo in the top 1400 px with a slow push or pan,
+  fading into navy, problem boxes in red drawn in *image* coordinates so they follow the move.
+- Pexels licence: free for commercial use, no credit required. Real photos of other businesses illustrate the idea, so
+  keep "Example idea" on any "how it should be" scene.
+- Only if Pexels has nothing that fits: a generated photoreal still (Figma `generate_image`, ElevenLabs, or Higgsfield),
+  photoreal prompt only. Tell Peter which credits it used.
+
+### Older: generated metaphor stills (`templates/still.html`)
+
+- Generated stills are now the fallback. Prompt pattern: *"Cinematic
   black and white photograph, [one literal object or scene for the word], dramatic side/top light, deep shadows,
   film grain, minimal, no text, no logos"*. For people and places, use *"Cinematic photograph, [West African
   setting], muted desaturated colour grade, documentary feel, no readable text, no logos"*.
@@ -184,6 +203,9 @@ Nothing is posted or scheduled. Peter reviews first.
 
 ## 10. Improve next time (backlog)
 
+- Real stock **video** clips instead of stills once Peter picks a source that does video (Pexels videos need
+  their API key and the `videos.pexels.com` host).
+
 - Make a second, 60–90 s cut for short-form when the full cut runs past 2 minutes.
 - A water-drop animation on the tap still.
 - Raise the hook music a little: the generated intro was very quiet under the voice.
@@ -211,3 +233,39 @@ Nothing is posted or scheduled. Peter reviews first.
   "Comment 'AUTOMATE' ↓"). Don't reuse the last video's end card.
 - **Covers:** Peter prefers to make his own covers in ChatGPT from his photo. Lead with a paste-ready ChatGPT cover
   prompt; build one from his frame only when he asks.
+
+## 12. What changed in v6 ("Is it just me?", freestyle, 2026-12-13)
+
+- **Freestyle clips with no script.** Ask Peter 3–4 questions first (vibe, which human beats to keep, the hook, unclear
+  bits). His answers on v6: raw late-night selfie feel plus a few smart visuals, keep one sip, open on the strongest
+  question with a white "POV:" box, keep every line.
+- **Every line he says stays in and is captioned**, so viewers don't get lost. Cut only true repeats, "um", and parts he
+  tells you to cut. A line said twice for effect is still content: v6.1 put back the second "and I felt like taking a
+  call". When a cut would leave a line without context, ask him.
+- **Unclear stretches:** run `faster-whisper large-v3` (beam 5, with and without a context prompt) on just that stretch.
+  It recovered "maybe I did overdo" where medium.en heard "maybe I do", and the cut had clipped the end of the word. If
+  it is still unclear, ask Peter for the exact words or whether to cut it. Never caption a guess.
+- **Readable captions:** add punctuation by position (`PUN={(clip, word_start): "sometimes?"}` in the EDL) so the
+  caption grouping breaks and capitalises on sentences. The words stay exactly what he said.
+- **Raw caption style** for selfie clips (`overlay6`): Montserrat 800 66 px, white with a navy stroke, the spoken word
+  turns gold, the key word gold text or in a blue box. **Face-aware position:** detect the face with YuNet every
+  5 frames and put the phrase above the head (y = clamp(face_top − 85, 300, 640)). Use y = 1560 under cutaways.
+- **Retiming after a recut:** keep one `shift.py` map from the old timeline to the new one and apply it to every hard-coded
+  time (cutaways, SFX cues, music drop, overlay stickers, voice-gain switch). Times inside a removed stretch don't exist.
+  The overlay's non-caption elements read a piecewise new→old time function.
+- **Real photos** (`templates/photos.html`): `resto` (pan along the queue to the till), `mall`, `scan` (SCANNING… HUD,
+  scan line, three quick photos each with one red problem box: queue at the till / orders on paper / cash only),
+  `flow` (three numbered photo cards: QR order → kitchen screen → pay by phone, labelled "Example idea"), `split`
+  (greyed "how it's done ✕" photo over a full-colour "how it should be ✓" photo). Box and pop times come from the hash so
+  they hit the SFX cues.
+- **Music via ElevenLabs Music v2.5 inside Higgsfield** when the ElevenLabs connector is signed out (about 10 Higgsfield
+  credits for 68 s). Sessions created with `create_session` can't do a connector sign-in, so when the connector needs a
+  fresh sign-in, Peter has to open the session himself or make the track and send it. Its download host
+  (`d8j0ntlcm91z4.cloudfront.net`) is on his Default environment.
+- **Extending a short track:** find the beat grid with librosa, then check chroma similarity of bars 1, 2 and 4 apart at
+  each of the 4 downbeat offsets. The offset with the lowest 1-bar similarity is the real downbeat, and the best
+  of 2 or 4 bars is the chord cycle. Repeat one whole cycle from a steady middle section with an 80 ms equal-power
+  crossfade on the downbeat. Check that the beat intervals stay even across the splice and the sample jump is no
+  bigger than at other downbeats. Keep the track's own soft ending for the end card.
+- `compose.py` now takes the output path anywhere in its arguments. In v6 an audio-only remix (`novideo`) with the path
+  second overwrote the previous master. Always give each version its own file name.

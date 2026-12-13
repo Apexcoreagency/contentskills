@@ -1,0 +1,101 @@
+<!doctype html><!-- Real-photo cutaway scenes (v6 "Is it just me?", 2026-12-13). Peter wants REAL visuals, not drawings.
+ Photos: free Pexels stock fetched with tools/py/pexels_get.py into DIR (hash param dir=, default ./photos).
+ Scenes (hash scene=): resto | mall | scan | flow | split. Each takes dur=<s>; resto/mall take cue=<tag-in s>,
+ scan takes cues=a,b,c (box pop times, the photo switches 0.15 s before b and c), split takes cue=<bottom-in s>.
+ Per video: swap the data-src photo IDs, the focus points (fx,fy) and the box rectangles (image fractions
+ x0,y0,x1,y1) in render(), and the labels. Photos fill the top 1400 px and fade into navy; captions sit at y=1560. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><style>
+@font-face{font-family:Mont;font-weight:900;font-style:italic;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:Int;font-weight:600;src:url(../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+html,body{margin:0;background:#00081C;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;display:none;overflow:hidden;background:#00081C}
+.ph{position:absolute;overflow:hidden}
+.ph img{position:absolute;max-width:none;transform-origin:0 0}
+.shade{position:absolute;left:0;top:0;width:1080px;height:1402px;pointer-events:none;background:linear-gradient(180deg,rgba(0,8,28,.6) 0%,rgba(0,8,28,0) 17%,rgba(0,8,28,0) 84%,rgba(0,8,28,1) 100%)}
+.tag{position:absolute;left:60px;top:240px;padding:16px 28px;border-radius:999px;background:#fff;color:#00081C;font:800 34px Mont;white-space:nowrap;opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hud{position:absolute;left:60px;top:240px;font:800 30px Mont;letter-spacing:.18em;color:#4DA3FF;opacity:0;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hud i{display:inline-block;width:18px;height:18px;border-radius:50%;background:#E5484D;margin-right:14px;vertical-align:middle}
+#scanl{position:absolute;left:0;right:0;height:8px;background:linear-gradient(90deg,transparent,#4DA3FF,transparent);box-shadow:0 0 40px 12px rgba(77,163,255,.5);opacity:0}
+.box{position:absolute;border:5px solid #E5484D;border-radius:20px;opacity:0;box-shadow:0 0 28px rgba(229,72,77,.65),inset 0 0 0 2000px rgba(229,72,77,.06)}
+.box b{position:absolute;left:-5px;top:-66px;background:#E5484D;color:#fff;font:800 30px Mont;padding:10px 18px;border-radius:12px;white-space:nowrap}
+.ttl{position:absolute;left:0;right:0;top:200px;text-align:center;font:800 40px Mont;letter-spacing:.12em;color:#fff;opacity:0}
+.ttl span{color:#4DA3FF}
+.card{position:absolute;left:60px;width:960px;height:330px;border-radius:30px;overflow:hidden;opacity:0;box-shadow:0 24px 60px rgba(0,0,0,.5);border:3px solid rgba(77,163,255,.55)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 28px 22px;background:linear-gradient(180deg,rgba(0,8,28,0),rgba(0,8,28,.92));color:#fff;font:800 36px Mont}
+.card .cap small{display:block;font:600 24px Int;color:#bcd3ff;margin-top:4px}
+.card .num{position:absolute;left:22px;top:22px;width:58px;height:58px;border-radius:16px;background:#0272FC;color:#fff;font:800 32px Mont;display:flex;align-items:center;justify-content:center}
+.lab{position:absolute;left:0;right:0;top:1420px;text-align:center;font:600 22px Int;letter-spacing:.14em;color:rgba(247,247,247,.45);text-transform:uppercase}
+.half{position:absolute;left:40px;width:1000px;border-radius:34px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half h3{position:absolute;left:30px;top:22px;margin:0;font:900 italic 50px Mont;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.badge{position:absolute;right:26px;top:22px;width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 54px Mont;opacity:0}
+.chips{position:absolute;left:24px;bottom:22px;display:flex;gap:12px}
+.chips span{background:rgba(0,8,28,.78);color:#fff;font:600 26px Int;padding:10px 16px;border-radius:12px}
+</style></head><body>
+<!-- restaurant -->
+<div class="scene" id="resto"><div class="ph" style="left:0;top:0;width:1080px;height:1400px"><img id="r_img" data-src="6536855.jpg"></div><div class="shade"></div><div class="tag" id="r_tag">🍽 the restaurant</div></div>
+<!-- mall -->
+<div class="scene" id="mall"><div class="ph" style="left:0;top:0;width:1080px;height:1400px"><img id="m_img" data-src="5380919.jpg"></div><div class="shade"></div><div class="tag" id="m_tag">🛒 the mall</div></div>
+<!-- scan: three quick real photos with problem boxes -->
+<div class="scene" id="scan">
+ <div class="ph" style="left:0;top:0;width:1080px;height:1400px"><img id="s_img0" data-src="6536855.jpg"><img id="s_img1" data-src="3801651.jpg"><img id="s_img2" data-src="4921262.jpg"></div>
+ <div class="shade"></div><div id="scanl"></div>
+ <div class="box" id="s_b0"><b>⏳ queue at the till</b></div><div class="box" id="s_b1"><b>✍️ orders on paper</b></div><div class="box" id="s_b2"><b>💵 cash only</b></div>
+ <div class="hud" id="s_hud"><i></i>SCANNING…</div>
+</div>
+<!-- flow: the automated version -->
+<div class="scene" id="flow">
+ <div class="ttl" id="f_ttl">THIS BUSINESS, <span>AUTOMATED</span></div>
+ <div class="card" id="f_c0" style="top:290px"><img data-src="12935051.jpg" style="object-position:72% 60%"><div class="num">1</div><div class="cap">Order with a QR code<small>no paper pad</small></div></div>
+ <div class="card" id="f_c1" style="top:650px"><img data-src="12935100.jpg" style="object-position:30% 75%"><div class="num">2</div><div class="cap">Straight to the kitchen screen<small>no shouting, no lost orders</small></div></div>
+ <div class="card" id="f_c2" style="top:1010px"><img data-src="6612717.jpg" style="object-position:40% 62%"><div class="num">3</div><div class="cap">Pay by phone, receipt sent<small>no queue at the till</small></div></div>
+ <div class="lab" style="top:1375px">Example idea</div>
+</div>
+<!-- split: how it's done vs how it should be -->
+<div class="scene" id="split">
+ <div class="half" id="p_top" style="top:150px;height:610px"><img data-src="3801698.jpg" style="object-position:50% 40%;filter:grayscale(.85) brightness(.7)"><h3>how it's done</h3><div class="badge" id="p_x" style="background:#E5484D">✕</div><div class="chips"><span>✍️ paper orders</span><span>⏳ long queue</span><span>💵 cash only</span></div></div>
+ <div class="half" id="p_bot" style="top:790px;height:610px;opacity:0;border:4px solid #0272FC"><img data-src="12935078.jpg" style="object-position:40% 55%"><h3>how it should be</h3><div class="badge" id="p_v" style="background:#0272FC">✓</div><div class="chips"><span>📱 QR order</span><span>⚡ auto to kitchen</span><span>🧾 phone receipt</span></div></div>
+</div>
+<script src="../ease.js"></script><script>
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.hash.slice(1)), S=q.get('scene');
+window.ready=false;
+const DIR=q.get('dir')||'photos';
+document.querySelectorAll('img[data-src]').forEach(i=>{i.src=DIR+'/'+i.dataset.src});
+const imgs=[...document.querySelectorAll('#'+S+' img')];
+Promise.all(imgs.map(i=>i.complete&&i.naturalWidth?1:new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>{window.ready=true});
+$(S).style.display='block';
+const back=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+// cover-fit an image into W x H with focus (fx,fy) and extra zoom s; returns mapping image-fraction -> frame px
+function place(img,fx,fy,s,W=1080,H=1400){const w=img.naturalWidth,h=img.naturalHeight,c=Math.max(W/w,H/h)*s,iw=w*c,ih=h*c;
+ let l=W/2-fx*iw,t=H/2-fy*ih; l=Math.min(0,Math.max(W-iw,l)); t=Math.min(0,Math.max(H-ih,t));
+ img.style.width=iw+'px';img.style.height=ih+'px';img.style.left=l+'px';img.style.top=t+'px';
+ return (x,y)=>[l+x*iw,t+y*ih];}
+function boxAt(el,m,b,a){const [x0,y0]=m(b[0],b[1]),[x1,y1]=m(b[2],b[3]);Object.assign(el.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px',opacity:a,transform:`scale(${1.12-0.12*E(Math.min(1,a))})`})}
+function tagIn(el,t,a=0.15){const x=seg(t,a,a+0.3);el.style.opacity=E(x);el.style.transform=`translateY(${(1-E(x))*-24}px) scale(${0.9+0.1*back(x)})`}
+const D=+q.get('dur')||3.5;
+window.render=t=>{
+ const k=Math.min(1,t/D);
+ if(S==='resto'){place($('r_img'),lerp(0.27,0.62,E(k)),0.55,lerp(1.03,1.10,k)); tagIn($('r_tag'),t,+q.get('cue')||0.2)}
+ if(S==='mall'){place($('m_img'),0.5,0.55,lerp(1.02,1.12,k)); tagIn($('m_tag'),t,+q.get('cue')||0.2)}
+ if(S==='scan'){
+  const cues=(q.get('cues')||'0.34,1.82,2.64').split(',').map(Number), segs=[0,cues[1]-0.15,cues[2]-0.15,99];
+  const IM=[['s_img0',0.30,0.6,[0.075,0.36,0.525,0.93]],['s_img1',0.53,0.8,[0.42,0.80,0.69,0.99]],['s_img2',0.5,0.5,[0.28,0.41,0.80,0.61]]];
+  IM.forEach(([id,fx,fy,bx],i)=>{const on=t>=segs[i]&&t<segs[i+1];const el=$(id);el.style.display=on?'block':'none';
+   const lt=t-segs[i];const m=place(el,fx,fy,1.02+0.04*Math.min(1,lt/1.6));
+   $('s_b'+i).style.display=on?'block':'none'; if(on){const a=E(seg(t,cues[i],cues[i]+0.22)); boxAt($('s_b'+i),m,bx,a)}});
+  const h=E(seg(t,0.05,0.3)); $('s_hud').style.opacity=h*(0.55+0.45*Math.round((Math.sin(t*9)+1)/2));
+  $('scanl').style.opacity=0.9*h; $('scanl').style.top=(200+((t*620)%1150))+'px';
+ }
+ if(S==='flow'){const tt=E(seg(t,0,0.3)); $('f_ttl').style.opacity=tt; $('f_ttl').style.transform=`translateY(${(1-tt)*-20}px)`;
+  [0,1,2].forEach(i=>{const x=seg(t,0.15+i*0.55,0.45+i*0.55);const el=$('f_c'+i);el.style.opacity=E(x);el.style.transform=`translateY(${(1-E(x))*40}px) scale(${0.94+0.06*back(x)})`;
+   el.querySelector('img').style.transform=`scale(${1.04+0.05*Math.min(1,Math.max(0,t-0.15-i*0.55)/2.5)})`});}
+ if(S==='split'){const cue=+q.get('cue')||1.27;
+  $('p_top').querySelector('img').style.transform=`scale(${1.03+0.04*k})`;
+  const x=seg(t,0.3,0.5); $('p_x').style.opacity=E(x); $('p_x').style.transform=`scale(${0.5+0.5*back(x)})`;
+  const b=seg(t,cue-0.25,cue+0.1); $('p_bot').style.opacity=E(b); $('p_bot').style.transform=`translateY(${(1-E(b))*60}px)`;
+  $('p_bot').querySelector('img').style.transform=`scale(${1.03+0.04*k})`;
+  const v=seg(t,cue+0.2,cue+0.4); $('p_v').style.opacity=E(v); $('p_v').style.transform=`scale(${0.5+0.5*back(v)})`;}
+};
+</script></body></html>
