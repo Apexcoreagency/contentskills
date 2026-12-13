@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><style>
+@font-face{font-family:Mont;font-weight:900;font-style:italic;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+html,body{background:#00081C}
+.abs{position:absolute}
+/* room */
+#room{position:absolute;inset:0;background:
+ radial-gradient(ellipse 70% 38% at 62% 52%,rgba(2,114,252,.42),rgba(2,114,252,0) 70%),
+ radial-gradient(ellipse 60% 30% at 50% 8%,rgba(2,60,160,.35),rgba(0,0,0,0) 70%),
+ linear-gradient(180deg,#020c26 0%,#00081C 45%,#000510 100%)}
+/* window grid glow behind, like a dark studio */
+#win{position:absolute;left:600px;top:620px;width:420px;height:560px;opacity:.16;
+ background:repeating-linear-gradient(90deg,rgba(120,170,255,.9) 0 3px,transparent 3px 140px),repeating-linear-gradient(0deg,rgba(120,170,255,.9) 0 3px,transparent 3px 140px);
+ filter:blur(3px);transform:perspective(900px) rotateY(-24deg);-webkit-mask:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 75%)}
+.bk{position:absolute;border-radius:50%;filter:blur(var(--b));opacity:var(--o)}
+/* light streaks (from the brand look) */
+.st{position:absolute;height:14px;border-radius:7px;transform:rotate(-38deg);transform-origin:0 50%}
+#peter{position:absolute;left:0;top:0;width:1080px;height:1920px;
+ transform-origin:0 0;
+ filter:contrast(1.07) saturate(1.06) brightness(1.03) drop-shadow(0 0 2px rgba(150,195,255,.95)) drop-shadow(0 0 26px rgba(2,114,252,.6))}
+#peterwrap{position:absolute;left:0;top:105px;width:1080px;height:1920px}
+#floor{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(180deg,rgba(0,8,28,0),rgba(0,8,28,.75) 55%,#00081C 88%)}
+/* headline */
+#hl{position:absolute;left:0;right:0;top:262px;text-align:center;font:900 italic 150px/0.9 Mont;color:#F7F7F7;letter-spacing:-2px;
+ text-shadow:0 8px 30px rgba(0,0,0,.55)}
+#hl .l{display:block}
+#hl .l2{font-size:158px;background:linear-gradient(180deg,#ffffff 0%,#dfe8ff 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}
+#yetrow{position:absolute;left:0;right:0;top:575px;display:flex;justify-content:center;align-items:center;gap:26px}
+#yet{background:linear-gradient(180deg,#FFC93A,#F8B314 55%,#CB7A03);color:#00081C;font:900 italic 112px/1 Mont;padding:10px 40px 14px 30px;transform:rotate(-3deg) skewX(-6deg);
+ box-shadow:0 14px 40px rgba(248,179,20,.35),0 0 0 4px rgba(0,8,28,.5)}
+.bar{height:16px;background:linear-gradient(90deg,#CB7A03,#F8B314);border-radius:3px;transform:skewX(-20deg)}
+#sub{position:absolute;left:0;right:0;top:752px;text-align:center}
+#sub span{display:inline-block;font:700 30px Mont;letter-spacing:.14em;color:#F7F7F7;background:rgba(0,16,57,.72);border:2px solid rgba(2,114,252,.85);
+ padding:12px 26px;border-radius:40px;box-shadow:0 0 30px rgba(2,114,252,.35)}
+#sub b{color:#F8B314;font-weight:800}
+/* phone */
+#phone{position:absolute;left:22px;top:858px;width:300px;height:610px;border-radius:50px;transform:rotate(-8deg);
+ background:linear-gradient(135deg,#55585f,#1b1c20 30%,#0d0e10 62%,#3a3c42);padding:9px;box-sizing:border-box;
+ box-shadow:0 40px 80px rgba(0,0,0,.8),0 0 0 2px #2a2b30 inset,0 0 40px rgba(2,114,252,.35)}
+#screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#0b141a;font-family:Int,Inter,sans-serif}
+#island{position:absolute;top:11px;left:50%;width:86px;height:25px;margin-left:-43px;background:#000;border-radius:14px;z-index:5}
+#status{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;color:#fff;font:700 15px Int;z-index:4}
+#head{position:absolute;top:44px;left:0;right:0;height:64px;background:#16222b;display:flex;align-items:center;padding:0 14px;gap:10px;color:#e9edef}
+#head .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0272FC,#00081C);display:flex;align-items:center;justify-content:center;font:800 15px Mont;color:#F8B314}
+#head b{font:700 16px Int;display:block}#head span{font:500 12px Int;color:#8696a0}
+#chat{position:absolute;top:108px;left:0;right:0;bottom:0;padding:12px 11px;display:flex;flex-direction:column;gap:10px;
+ background:#0b141a radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/16px 16px}
+.msg{max-width:86%;background:#202c33;color:#e9edef;border-radius:3px 13px 13px 13px;padding:8px 11px 6px;font:500 15px/1.3 Int}
+.msg .n{display:block;font:700 12.5px Int;margin-bottom:2px}
+.msg .tm{display:block;text-align:right;font:500 10.5px Int;color:#8696a0;margin-top:2px}
+#wait{align-self:flex-start;display:flex;align-items:center;gap:8px;background:rgba(229,72,77,.18);border:1.5px solid #E5484D;color:#ff9a9c;font:700 14px Int;padding:7px 11px;border-radius:10px;
+ box-shadow:0 0 18px rgba(229,72,77,.35)}
+#wait .dot{width:9px;height:9px;border-radius:50%;background:#E5484D;box-shadow:0 0 10px #E5484D}
+#seen{align-self:center;color:#8696a0;font:600 12px Int}
+#glare{position:absolute;inset:0;border-radius:42px;background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,0) 42%);z-index:9}
+#note{position:absolute;left:26px;top:840px;transform:rotate(-8deg);color:rgba(255,255,255,.38);font:600 13px Int;letter-spacing:.1em;text-transform:uppercase}
+/* bottom band */
+#band{position:absolute;left:0;right:0;top:1712px;height:208px;background:linear-gradient(180deg,rgba(0,16,57,.0),rgba(0,16,57,.92) 22%,#00081C);}
+#band .line{position:absolute;left:60px;right:60px;top:40px;height:2px;background:linear-gradient(90deg,rgba(248,179,20,0),#F8B314 20%,#F8B314 80%,rgba(248,179,20,0))}
+#logo{position:absolute;left:70px;top:66px;width:118px;height:118px;border-radius:22px;box-shadow:0 0 0 2px rgba(248,179,20,.6),0 10px 30px rgba(0,0,0,.6)}
+#brand{position:absolute;left:214px;top:72px}
+#brand .a{font:800 48px Mont;letter-spacing:.08em;background:linear-gradient(180deg,#FFD866,#F8B314 55%,#CB7A03);-webkit-background-clip:text;color:transparent}
+#brand .b{font:600 24px Mont;letter-spacing:.34em;color:#F7F7F7;margin-top:8px}
+#brand .b i{font-style:normal;color:#F8B314}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay}
+</style></head><body>
+<div id="room"></div><div id="win"></div><div id="bokeh"></div>
+<div class="st" style="left:-60px;top:250px;width:300px;background:linear-gradient(90deg,#F8B314,rgba(248,179,20,0));opacity:.55"></div>
+<div class="st" style="left:-60px;top:300px;width:220px;height:6px;background:linear-gradient(90deg,#0272FC,rgba(2,114,252,0));opacity:.8"></div>
+<div class="st" style="left:930px;top:1560px;width:300px;background:linear-gradient(90deg,rgba(248,179,20,0),#F8B314);opacity:.45"></div>
+<div id="phone"><div id="screen">
+ <div id="island"></div>
+ <div id="status"><span>10:21</span><span>●●● ▮</span></div>
+ <div id="head"><div class="av">S</div><div><b>Shop Line · Customers</b><span>3 unread chats</span></div></div>
+ <div id="chat">
+  <div class="msg"><span class="n" style="color:#53bdeb">Mrs. Okafor</span>I paid 2 days ago. Where is my order??<span class="tm">09:34</span></div>
+  
+  <div class="msg"><span class="n" style="color:#c792ea">Aisha</span>Still waiting for a reply…<span class="tm">10:12</span></div>
+  <div id="wait"><span class="dot"></span>Waiting 46:50 · no reply</div>
+  <div id="seen">Seen · no one assigned</div>
+ </div>
+ <div id="glare"></div>
+</div></div>
+<div id="note">Sample chat · illustration</div>
+
+<div id="peterwrap"><img id="peter" src=""></div>
+<div id="floor"></div>
+
+<div id="hl"><span class="l" id="l1">DON'T</span><span class="l l2" id="l2">AUTOMATE</span></div>
+<div id="yetrow"><div class="bar" style="width:170px"></div><div id="yet">YET.</div><div class="bar" style="width:170px"></div></div>
+<div id="sub"><span id="subt">UNDERSTAND THE BUSINESS <b>FIRST.</b></span></div>
+
+<div id="band"><div class="line"></div><img id="logo" src="">
+ <div id="brand"><div class="a">APEX CORE BUILDS</div><div class="b">YOUR BRAND. <i>PEAK LEVEL.</i></div></div></div>
+<svg id="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
+<script>
+// Cover template. Query: ?peter=<cut-out png, 1080x1920, transparent>&l1=&l2=&key=&sub=&subkey=&phone=0
+// &py=<px to move Peter down>. Peter's own frame only: never a generated face. Logo exactly as supplied.
+const q=new URLSearchParams(location.search), $=i=>document.getElementById(i);
+$('peter').src=q.get('peter')||'peter_cut.png';
+document.querySelector('#logo').src=q.get('logo')||'../../../../brand/apexcore/logo-full.png';
+if(q.get('l1'))$('l1').textContent=q.get('l1'); if(q.get('l2'))$('l2').textContent=q.get('l2');
+if(q.get('key'))$('yet').textContent=q.get('key');
+if(q.get('sub')){$('subt').textContent=q.get('sub')+' ';if(q.get('subkey')){const b=document.createElement('b');b.textContent=q.get('subkey');$('subt').appendChild(b)}}
+if(q.get('py'))$('peterwrap').style.top=q.get('py')+'px';
+if(q.get('phone')==='0'){$('phone').remove();$('note').remove()}
+// deterministic bokeh
+let s=11;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const bk=document.getElementById('bokeh');
+for(let i=0;i<34;i++){const d=document.createElement('div');d.className='bk';const z=18+r()*70;
+ const gold=r()<.35;d.style.cssText=`left:${r()*1080}px;top:${180+r()*1350}px;width:${z}px;height:${z}px;--b:${2+r()*7}px;--o:${.12+r()*.35};background:${gold?'rgba(248,179,20,.9)':'rgba(70,150,255,.9)'}`;bk.appendChild(d)}
+</script>
+</body></html>

@@ -1,0 +1,255 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><style>
+@font-face{font-family:Mont;font-weight:900;font-style:italic;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Int;font-weight:600;src:url(../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+html,body{background:#00081C}
+*{box-sizing:border-box}
+#bg{position:absolute;inset:0;background:
+ radial-gradient(ellipse 80% 40% at 50% 28%,rgba(2,114,252,.28),rgba(2,114,252,0) 70%),
+ radial-gradient(ellipse 60% 30% at 50% 100%,rgba(248,179,20,.08),rgba(0,0,0,0) 70%),
+ linear-gradient(180deg,#020c26,#00081C 55%,#00040f)}
+#grid{position:absolute;inset:0;opacity:.07;background:repeating-linear-gradient(90deg,#4d8bff 0 1px,transparent 1px 90px),repeating-linear-gradient(0deg,#4d8bff 0 1px,transparent 1px 90px);
+ -webkit-mask:radial-gradient(ellipse 70% 55% at 50% 35%,#000 20%,transparent 75%)}
+.scene{position:absolute;inset:0;display:none}
+.lbl{position:absolute;left:0;right:0;text-align:center;color:rgba(255,255,255,.42);font:600 18px Int;letter-spacing:.12em;text-transform:uppercase}
+.title{position:absolute;left:0;right:0;top:250px;text-align:center;font:800 34px Mont;letter-spacing:.2em;color:#F7F7F7}
+.title b{color:#F8B314}
+/* phone */
+.phone{position:absolute;left:50%;width:520px;height:1000px;margin-left:-260px;border-radius:78px;background:linear-gradient(135deg,#4a4d55,#1b1c20 30%,#0d0e10 60%,#3a3c42);padding:13px;
+ box-shadow:0 60px 120px rgba(0,0,0,.75),0 0 0 2px #2a2b30 inset,0 0 60px rgba(2,114,252,.25)}
+.screen{position:relative;width:100%;height:100%;border-radius:66px;overflow:hidden;background:#0c0d10;font-family:Int,Inter,sans-serif;color:#eee}
+.island{position:absolute;top:16px;left:50%;width:132px;height:38px;margin-left:-66px;background:#000;border-radius:20px;z-index:5}
+.status{position:absolute;top:0;left:0;right:0;height:66px;display:flex;justify-content:space-between;align-items:center;padding:8px 42px 0;color:#fff;font:700 22px Int;z-index:4}
+.glare{position:absolute;inset:0;border-radius:66px;background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%);z-index:9;pointer-events:none}
+/* feed */
+#fhead{position:absolute;top:70px;left:0;right:0;padding:10px 26px;display:flex;justify-content:space-between;align-items:center}
+#fhead b{font:800 34px Int}#fcount{font:700 22px Int;color:#F8B314}
+#fchips{position:absolute;top:130px;left:26px;display:flex;gap:10px}
+#fchips span{font:700 18px Int;padding:8px 16px;border-radius:20px;background:#22252c;color:#aaa}#fchips span.on{background:#F7F7F7;color:#111}
+#fgrid{position:absolute;top:4px;left:10px;right:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.th{position:relative;height:262px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;padding:12px;font:900 24px/1.02 Mont;color:#fff;text-transform:uppercase;opacity:0}
+.th .bm{position:absolute;top:10px;right:10px;width:30px;height:38px}
+.th .nw{position:absolute;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;font:800 16px Int;letter-spacing:.08em;color:#ff8a8d;opacity:0}
+.th .pb{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18)}
+/* chat */
+.chat{position:absolute;top:170px;left:0;right:0;bottom:0;padding:22px 20px;display:flex;flex-direction:column;gap:16px;background:#0b141a}
+.chead{position:absolute;top:66px;left:0;right:0;height:104px;background:#16222b;display:flex;align-items:center;padding:0 24px;gap:16px}
+.chead .av{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#0272FC,#00081C);display:flex;align-items:center;justify-content:center;font:800 22px Mont;color:#F8B314}
+.chead b{font:700 26px Int;display:block}.chead span{font:500 18px Int;color:#8696a0}
+.msg{max-width:84%;background:#202c33;color:#e9edef;border-radius:4px 18px 18px 18px;padding:12px 16px 10px;font:500 24px/1.3 Int;opacity:0}
+.msg .n{display:block;font:700 18px Int;margin-bottom:4px}.msg .tm{display:block;text-align:right;font:500 15px Int;color:#8696a0;margin-top:4px}
+.chip{align-self:center;font:800 20px Int;letter-spacing:.06em;padding:10px 18px;border-radius:14px;opacity:0}
+/* laptop */
+.lap{position:absolute;left:50%;top:330px;width:1000px;margin-left:-500px}
+.lid{position:relative;height:640px;border-radius:26px 26px 6px 6px;background:#16171b;padding:18px;box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 0 2px #2b2d33 inset,0 0 60px rgba(2,114,252,.22)}
+.disp{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;background:#f5f6f8;font-family:Int,Inter}
+.base{height:26px;margin:0 -40px;border-radius:0 0 28px 28px;background:linear-gradient(180deg,#3a3c42,#1a1b1f)}
+.bar{height:44px;background:#e8eaee;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #d4d7dd}
+.bar i{width:12px;height:12px;border-radius:50%;display:block}.bar span{margin-left:16px;flex:1;height:26px;border-radius:13px;background:#fff;color:#666;font:500 14px Int;display:flex;align-items:center;padding-left:14px}
+table{border-collapse:collapse;width:100%;font:500 19px Int;color:#222}
+th{background:#eef1f6;font:700 16px Int;color:#556;text-align:left;padding:10px 12px;border:1px solid #dde1e8}
+td{padding:10px 12px;border:1px solid #e3e6ec;height:46px}
+td.rn,th.rn{width:44px;text-align:center;color:#99a;background:#f3f4f7}
+.cur{position:absolute;width:26px;height:36px}
+/* sort */
+.step{position:absolute;left:50%;width:560px;margin-left:-280px;height:84px;border-radius:18px;background:#0d1a3a;border:2px solid rgba(120,160,255,.35);display:flex;align-items:center;gap:18px;padding:0 24px;color:#F7F7F7;font:700 27px Int;opacity:0;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.step .no{width:44px;height:44px;border-radius:50%;background:#1d3366;display:flex;align-items:center;justify-content:center;font:800 22px Mont;color:#9fc0ff;flex:none}
+.colh{position:absolute;top:350px;width:470px;text-align:center;font:900 30px/1.1 Mont;letter-spacing:.04em;opacity:0}
+.colh small{display:block;font:700 18px Int;letter-spacing:.12em;margin-top:8px;opacity:.75}
+/* tools */
+.tchip{position:absolute;width:228px;height:86px;margin:-43px 0 0 -114px;border-radius:20px;background:#0f1d40;border:2px solid rgba(120,160,255,.3);display:flex;align-items:center;justify-content:center;color:#dfe8ff;font:800 26px Int;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+/* week */
+.day{position:absolute;width:132px;height:170px;border-radius:20px;background:#0d1a3a;border:2px solid rgba(120,160,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9fb0d0;font:800 22px Mont}
+.day .ck{width:62px;height:62px;border-radius:50%;border:3px solid rgba(160,190,255,.35);display:flex;align-items:center;justify-content:center}
+/* compare */
+.cmp{position:absolute;top:340px;width:470px;height:800px;border-radius:30px;padding:34px 30px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.big{font:900 120px/1 Mont;letter-spacing:-.03em}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+
+<!-- FEED -->
+<div class="scene" id="feed">
+ <div class="phone" id="fph" style="top:150px"><div class="screen">
+  <div class="island"></div><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div id="fhead"><b>Saved</b><span id="fcount">0 saved</span></div>
+  <div id="fchips"><span>All</span><span class="on">AI tools</span><span>Recipes</span><span>Gym</span></div>
+  <div style="position:absolute;top:186px;left:0;right:0;bottom:0;overflow:hidden"><div id="fgrid"></div></div>
+  <div class="glare"></div></div></div>
+ <div class="lbl" style="top:1172px">Illustration</div>
+</div>
+
+<!-- TASK -->
+<div class="scene" id="task">
+ <div class="phone" id="tph" style="top:160px"><div class="screen">
+  <div class="island"></div><div class="status"><span>10:02</span><span>●●● ▮</span></div>
+  <div class="chead"><div class="av">S</div><div><b>Shop Line · Customers</b><span>3 new messages</span></div></div>
+  <div class="chat">
+   <div class="msg q"><span class="n" style="color:#53bdeb">Chidi</span>Hi, how much is delivery to Lekki?<span class="tm">09:41</span></div>
+   <div class="msg q"><span class="n" style="color:#f5a623">Amaka</span>How much to deliver to Lekki pls<span class="tm">09:47</span></div>
+   <div class="msg q"><span class="n" style="color:#c792ea">Tunde</span>Delivery to Lekki? How much?<span class="tm">09:58</span></div>
+   <div class="chip" id="same" style="background:rgba(248,179,20,.16);border:2px solid #F8B314;color:#ffd36b">SAME QUESTION × 3</div>
+  </div><div class="glare"></div></div></div>
+ <div class="lap" id="tlap"><div class="lid"><div class="disp">
+  <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Orders · Sheet</span></div>
+  <table><tr><th class="rn"></th><th>Order</th><th>Customer</th><th>Item</th><th>Qty</th><th>Amount (₦)</th></tr>
+  <tbody id="rows"></tbody></table>
+  <div id="paste" style="position:absolute;right:26px;bottom:24px;background:#0272FC;color:#fff;font:800 20px Int;padding:10px 18px;border-radius:12px;opacity:0">Ctrl + V</div>
+  <svg class="cur" id="cur" viewBox="0 0 26 36"><path d="M2 2 L2 30 L9 23 L14 34 L19 32 L14 21 L24 21 Z" fill="#111" stroke="#fff" stroke-width="2"/></svg>
+ </div></div><div class="base"></div></div>
+ <div class="lbl" id="tlbl" style="top:1172px">Sample data · illustration</div>
+</div>
+
+<!-- SORT -->
+<div class="scene" id="sort">
+ <div class="title" id="stitle">WRITE DOWN <b>THE STEPS</b></div>
+ <div class="colh" id="hL" style="left:40px;color:#F8B314">NEEDS A<br>HUMAN BRAIN<small>YOU DO THESE</small></div>
+ <div class="colh" id="hR" style="left:570px;color:#4DA3FF">JUST COPY<br>&amp; PASTE<small>AUTOMATE THESE</small></div>
+ <div id="steps"></div>
+ <div id="auto" style="position:absolute;left:570px;width:470px;top:1050px;text-align:center;opacity:0">
+  <div style="display:inline-block;font:900 34px Mont;color:#00081C;background:linear-gradient(180deg,#7fb8ff,#0272FC);padding:14px 30px;border-radius:16px;box-shadow:0 0 40px rgba(2,114,252,.6)">⚡ AUTOMATE</div></div>
+ <div class="lbl" style="top:1172px">Example steps · illustration</div>
+</div>
+
+<!-- TOOLS -->
+<div class="scene" id="tools"><div class="title">START WITH <b>ONE TOOL</b></div><div id="tch"></div></div>
+
+<!-- CLAUDE -->
+<div class="scene" id="claude">
+ <div class="lap" style="top:300px"><div class="lid"><div class="disp" style="background:#1f1e1d">
+  <div class="bar" style="background:#2a2927;border-color:#3a3936"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="background:#353431;color:#bbb">Claude</span></div>
+  <div style="position:absolute;top:44px;left:0;right:0;bottom:0;padding:34px 70px;font-family:Int;color:#ecebe8">
+   <div id="cu" style="margin-left:auto;max-width:640px;background:#393836;border-radius:18px;padding:18px 22px;font:500 22px/1.45 Int;opacity:0">Draft a friendly reply to this customer: “How much is delivery to Lekki?” Our fee is ₦3,000 and it takes 1–2 days.</div>
+   <div style="margin-top:30px;display:flex;gap:16px;align-items:flex-start">
+    <div id="cdot" style="flex:none;width:34px;height:34px;border-radius:50%;background:#d97757;opacity:0"></div>
+    <div id="ca" style="font:500 23px/1.55 Int;max-width:700px"></div></div>
+   <div style="position:absolute;left:70px;right:70px;bottom:28px;height:62px;border-radius:18px;background:#2b2a28;border:1px solid #444;color:#888;font:500 19px Int;display:flex;align-items:center;padding-left:22px">Reply…</div>
+  </div></div></div><div class="base"></div></div>
+ <div class="lbl" style="top:1040px">Illustration · sample reply</div>
+</div>
+
+<!-- WEEK -->
+<div class="scene" id="week">
+ <div class="title">ONE WORKFLOW · <b>7 DAYS</b></div>
+ <div id="days"></div>
+ <div id="run" style="position:absolute;left:90px;right:90px;top:720px;height:96px;border-radius:22px;background:#0d1a3a;border:2px solid rgba(2,114,252,.6);display:flex;align-items:center;gap:20px;padding:0 30px;color:#F7F7F7;font:700 28px Int;opacity:0">
+  <i id="pulse" style="width:20px;height:20px;border-radius:50%;background:#2ee59d;box-shadow:0 0 16px #2ee59d;display:block"></i>Auto-drafted replies · <span style="color:#2ee59d">running</span></div>
+ <div id="nxt" style="position:absolute;left:90px;right:90px;top:870px;height:110px;border-radius:22px;background:linear-gradient(90deg,rgba(248,179,20,.18),rgba(248,179,20,.05));border:2px solid #F8B314;display:flex;align-items:center;gap:22px;padding:0 30px;color:#F7F7F7;font:700 28px Int;opacity:0">
+  <span style="font:900 26px Mont;color:#F8B314">WEEK 2 →</span>Next task: orders into the sheet</div>
+ <div class="lbl" style="top:1172px">Illustration</div>
+</div>
+
+<!-- COMPARE -->
+<div class="scene" id="compare">
+ <div class="title">AFTER <b>ONE MONTH</b></div>
+ <div class="cmp" id="cL" style="left:40px;background:linear-gradient(180deg,rgba(229,72,77,.12),rgba(229,72,77,.03));border:2px solid rgba(229,72,77,.6)">
+  <div style="font:900 34px Mont;letter-spacing:.12em;color:#ff8a8d">COLLECTOR</div>
+  <svg width="90" height="110" viewBox="0 0 30 38"><path d="M3 2h24v34l-12-8-12 8z" fill="none" stroke="#ff8a8d" stroke-width="2.5"/></svg>
+  <div class="big" id="n100" style="color:#ff8a8d">0</div><div style="font:700 28px Int;color:#ffd0d1">AI tools saved</div>
+  <div style="height:2px;width:80%;background:rgba(255,255,255,.12);margin:10px 0"></div>
+  <div class="big" style="color:#ff8a8d;font-size:96px">0</div><div style="font:700 28px Int;color:#ffd0d1">workflows built</div></div>
+ <div class="cmp" id="cR" style="left:570px;background:linear-gradient(180deg,rgba(2,114,252,.18),rgba(2,114,252,.04));border:2px solid #0272FC">
+  <div style="font:900 34px Mont;letter-spacing:.12em;color:#7fb8ff">BUILDER</div>
+  <div style="font:900 90px/1 Mont;color:#F8B314">1</div><div style="font:700 28px Int;color:#d6e6ff">tool, mastered</div>
+  <div style="height:2px;width:80%;background:rgba(255,255,255,.12);margin:10px 0"></div>
+  <div id="wf" style="display:flex;flex-direction:column;gap:12px;width:100%"></div></div>
+ <div class="lbl" style="top:1172px">Illustration</div>
+</div>
+
+<script src="../ease.js"></script><script>
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.hash.slice(1)), S=q.get('scene');
+$(S).style.display='block';
+const op=(el,x)=>{el.style.opacity=x};
+const pop=(t,a,d=0.28)=>{const x=seg(t,a,a+d);if(x<=0)return [0,0.6];const e=E(x);const o=x<1?1+Math.sin(x*Math.PI)*0.08:1;return [Math.min(1,x*2.5),(0.6+0.4*e)*o]};
+const BM=(fill)=>`<svg class="bm" viewBox="0 0 30 38"><path d="M3 2h24v34l-12-8-12 8z" fill="${fill}" stroke="#fff" stroke-width="2"/></svg>`;
+// ---------- FEED
+const TT=[["Top 20 AI tools",'#3b1d6e','#0272FC'],["10 AI tools you need",'#5a1020','#e5484d'],["AI tools for business",'#08324a','#16a3b8'],["Best free AI tools",'#3d2a05','#F8B314'],
+ ["AI tool stack 2026",'#102a5a','#4DA3FF'],["Stop sleeping on these",'#3a0f3a','#c158dc'],["Must-have AI apps",'#0b3b2a','#2ee59d'],["New AI tool dropped",'#4a1d06','#ff7a2f'],
+ ["7 AI websites",'#1d1d4f','#7a7aff'],["AI tools I use daily",'#3b0d22','#ff5d8f'],["Replace 10 apps",'#0f3340','#3cc6ff'],["Secret AI tools",'#2b2b2b','#bbbbbb']];
+if(S==='feed'){ $('fgrid').innerHTML=TT.map(([t,a,b])=>`<div class="th" style="background:linear-gradient(160deg,${b} 0%,${a} 70%)">${t}${BM('none')}<div class="nw">NOT OPENED</div><div class="pb"></div></div>`).join(''); }
+// ---------- TASK
+const ROWS=[["#1041","Chidi O.","Ankara dress","2","24,000"],["#1042","Amaka N.","Sneakers","1","35,500"],["#1043","Tunde A.","Wig (bob)","1","48,000"],["#1044","Bisi K.","Perfume","3","27,000"],["#1045","Ifeoma E.","Handbag","1","19,500"]];
+// ---------- SORT
+const STEPS=[["Reply to “how much?” questions",'R'],["Handle an angry complaint",'L'],["Copy each order into the sheet",'R'],["Decide on a discount",'L'],["Send payment confirmation",'R'],["Plan next month's products",'L']];
+if(S==='sort'){$('steps').innerHTML=STEPS.map(([s],i)=>`<div class="step" id="st${i}"><div class="no">${i+1}</div><div>${s}</div></div>`).join('')}
+// ---------- TOOLS
+const TOOLS=["n8n","Make","Zapier","ChatGPT","Claude","Gemini","Notion AI","Perplexity","Cursor","Lovable","Midjourney","Canva AI","Copilot","Airtable","Bolt","ElevenLabs"];
+if(S==='tools'){$('tch').innerHTML=TOOLS.map((n,i)=>`<div class="tchip" id="tc${i}">${n}</div>`).join('')+`<div class="tchip" id="one" style="width:420px;height:150px;margin:-75px 0 0 -210px;font:900 52px Mont;color:#00081C;background:linear-gradient(180deg,#FFD866,#F8B314);border:0;box-shadow:0 0 60px rgba(248,179,20,.5);left:540px;top:700px;opacity:0">ONE TOOL</div>`}
+// ---------- WEEK
+const DN=["MON","TUE","WED","THU","FRI","SAT","SUN"];
+if(S==='week'){$('days').innerHTML=DN.map((d,i)=>`<div class="day" id="d${i}" style="left:${40+i*143}px;top:430px">${d}<div class="ck"><svg width="34" height="34" viewBox="0 0 24 24"><path id="p${i}" d="M4 12l5 5L20 6" fill="none" stroke="#2ee59d" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg></div></div>`).join('')}
+if(S==='compare'){$('wf').innerHTML=["Auto-reply drafts","Orders → sheet","Payment alerts","Stock reminders"].map((w,i)=>`<div id="w${i}" style="display:flex;align-items:center;gap:14px;background:rgba(2,114,252,.14);border-radius:14px;padding:14px 18px;font:700 25px Int;color:#eaf2ff;opacity:0"><span style="color:#2ee59d;font-size:28px">✓</span>${w}</div>`).join('')}
+const REPLY="Hi there! Delivery to Lekki is ₦3,000 and arrives in 1–2 working days. Would you like me to go ahead and place your order?";
+
+window.render=t=>{
+ if(S==='feed'){
+  const tilt=-12+8*E(seg(t,0,3)), s=0.96+0.04*E(seg(t,0,0.6));
+  $('fph').style.transform=`perspective(2200px) rotateY(${tilt}deg) scale(${s})`;op($('fph'),E(seg(t,0,0.35)));
+  const ths=[...document.querySelectorAll('.th')];let n=0;
+  ths.forEach((el,i)=>{const a=0.35+i*0.22;const [o,sc]=pop(t,a);el.style.opacity=o;el.style.transform=`scale(${sc})`;
+    const f=seg(t,a+0.12,a+0.2);el.querySelector('.bm path').setAttribute('fill',f>0?'#F8B314':'none'); if(f>0)n++;
+    const nw=E(seg(t,4.45+i*0.05,4.75+i*0.05)); el.querySelector('.nw').style.opacity=nw;});
+  const cnt=Math.round(Math.min(47, n*(47/12)*(t>3.0?1:1)) + (t>3?Math.min(0,0):0));
+  $('fcount').textContent=(t<3.2?Math.min(47,Math.round(n*3.4)):Math.min(47,41+Math.round(seg(t,3.2,3.8)*6)))+' saved';
+  $('fgrid').style.transform=`translateY(${-60*E(seg(t,2.6,4.2))}px)`;
+ }
+ if(S==='task'){
+  const A=2.25; const ph=$('tph');
+  const pin=E(seg(t,0,0.35)), pout=E(seg(t,A-0.25,A+0.1));
+  ph.style.opacity=pin*(1-pout); ph.style.transform=`perspective(2200px) rotateY(${-12+8*E(seg(t,0,2))}deg) translateX(${-pout*300}px)`;
+  [...document.querySelectorAll('.msg.q')].forEach((el,i)=>{const [o,s]=pop(t,0.25+i*0.45,0.25);el.style.opacity=o;el.style.transform=`scale(${s})`;el.style.transformOrigin='0 0'});
+  const [so,ss]=pop(t,1.6,0.3);$('same').style.opacity=so;$('same').style.transform=`scale(${ss})`;
+  const lin=E(seg(t,A-0.1,A+0.35));const lap=$('tlap');lap.style.opacity=lin;lap.style.transform=`perspective(2400px) rotateX(${8-4*lin}deg) translateX(${(1-lin)*300}px)`;
+  let h='';ROWS.forEach((r,i)=>{const a=A+0.5+i*0.65;const v=t>=a;h+=`<tr style="background:${t>=a&&t<a+0.4?'#e5f0ff':'#fff'}"><td class="rn">${i+1}</td>${r.map(c=>`<td>${v?c:''}</td>`).join('')}</tr>`});
+  for(let i=ROWS.length;i<8;i++)h+=`<tr><td class="rn">${i+1}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
+  $('rows').innerHTML=h;
+  const k=Math.max(0,Math.min(4,Math.floor((t-A-0.5)/0.65)));const cy=44+44+k*47+20;const ph2=((t-A-0.5)%0.65)/0.65;
+  $('cur').style.left=(150+ph2*40)+'px';$('cur').style.top=(cy+10)+'px';
+  $('paste').style.opacity=(t>A+0.45&&ph2<0.45)?1:0;
+ }
+ if(S==='sort'){
+  const P=q.get('phase')||'a'; const end=P==='b';
+  const L1=end?99:+(q.get('L1')||4.0), R1=end?99:+(q.get('R1')||6.6); // cue times (local)
+  op($('stitle'),end?1:E(seg(t,0,0.4)));
+  STEPS.forEach(([s,side],i)=>{const el=$('st'+i); const a=0.25+i*0.22;
+   let [o,sc]=end?[1,1]:pop(t,a,0.25);
+   const cue=side==='L'?L1:R1; const m=end?1:E(seg(t,cue+(i%3)*0.08,cue+0.5+(i%3)*0.08));
+   const y0=440+i*104; const j=STEPS.filter((x,k)=>x[1]===side&&k<i).length; const y1=470+j*190;
+   const x1=side==='L'?-265:265;
+   const mL=end?1:E(seg(t,L1+0.1,L1+0.6)); const mw=side==='R'?Math.max(m,mL):m; const mx=side==='R'?(0.82*mL+0.18*m):m;
+   el.style.opacity=o; el.style.top=(y0+(y1-y0)*m)+'px'; el.style.width=(560-(560-450)*mw)+'px'; el.style.marginLeft=(-(560-(560-450)*mw)/2)+'px';
+   el.style.transform=`translateX(${x1*mx}px) scale(${sc})`; el.style.height=(84+(150-84)*m)+'px'; el.style.fontSize=(27-1*m)+'px';
+   el.style.borderColor=m>0.5?(side==='L'?'rgba(248,179,20,.8)':'rgba(77,163,255,.9)'):'rgba(120,160,255,.35)';
+   if(end&&side==='R'){const g=0.5+0.5*Math.sin(t*5);el.style.boxShadow=`0 0 ${20+20*g}px rgba(2,114,252,${0.4+0.3*g})`}
+  });
+  $('hL').style.opacity=end?1:E(seg(t,L1-0.1,L1+0.3)); $('hR').style.opacity=end?1:E(seg(t,R1-0.1,R1+0.3));
+  $('hL').style.top=$('hR').style.top='300px';
+  const [ao,as]=end?pop(t,0.6,0.35):[0,1]; $('auto').style.opacity=ao; $('auto').style.transform=`scale(${as})`;
+  $('stitle').style.opacity=end?0:(1-E(seg(t,L1-0.3,L1)));
+ }
+ if(S==='tools'){
+  TOOLS.forEach((n,i)=>{const el=$('tc'+i);const c=i%4,r=Math.floor(i/4);const x=165+c*250,y=470+r*130;
+   const [o,s]=pop(t,0.02*i,0.2); const out=E(seg(t,0.75+0.02*i,1.15+0.02*i)); const dx=(x-540)*out*1.4, dy=(y-700)*out*1.4;
+   el.style.left=(x+dx)+'px';el.style.top=(y+dy)+'px';el.style.opacity=o*(1-out);el.style.transform=`scale(${s*(1-0.4*out)})`});
+  const [o,s]=pop(t,1.2,0.35);$('one').style.opacity=o;$('one').style.transform=`scale(${s})`;
+ }
+ if(S==='claude'){
+  const [uo,us]=pop(t,0.2,0.3);$('cu').style.opacity=uo;$('cu').style.transform=`scale(${us})`;$('cu').style.transformOrigin='100% 0';
+  op($('cdot'),E(seg(t,0.9,1.1)));
+  const n=Math.floor(REPLY.length*seg(t,1.1,3.6));$('ca').innerHTML=REPLY.slice(0,n)+(n<REPLY.length&&t>1.1?'<span style="display:inline-block;width:11px;height:24px;background:#d97757;vertical-align:-4px;margin-left:3px"></span>':'');
+  document.querySelector('#claude .lap').style.transform=`perspective(2400px) rotateX(${7-4*E(seg(t,0,2))}deg) scale(${0.97+0.03*E(seg(t,0,0.5))})`;
+ }
+ if(S==='week'){
+  DN.forEach((d,i)=>{const a=0.35+i*0.42;const x=E(seg(t,a,a+0.25));const el=$('d'+i);
+   el.style.opacity=E(seg(t,0.05*i,0.05*i+0.25)); $('p'+i).setAttribute('stroke-dashoffset',30-30*x);
+   el.style.borderColor=x>0.5?'rgba(46,229,157,.8)':'rgba(120,160,255,.3)'; el.style.color=x>0.5?'#eafff6':'#9fb0d0'; el.style.transform=`scale(${x>0&&x<1?1.06:1})`});
+  const [ro,rs]=pop(t,0.6,0.3);op($('run'),ro);$('pulse').style.opacity=0.55+0.45*Math.sin(t*6);
+  const [no,ns]=pop(t,4.4,0.35);$('nxt').style.opacity=no;$('nxt').style.transform=`translateY(${(1-ns)*40}px) scale(${ns})`;
+ }
+ if(S==='compare'){
+  const l=E(seg(t,0,0.35)),r=E(seg(t,0.15,0.5));
+  $('cL').style.opacity=l;$('cL').style.transform=`translateX(${(1-l)*-60}px)`;$('cR').style.opacity=r;$('cR').style.transform=`translateX(${(1-r)*60}px)`;
+  $('n100').textContent=Math.round(100*E(seg(t,0.3,1.6)));
+  [0,1,2,3].forEach(i=>{const [o,s]=pop(t,0.7+i*0.4,0.25);$('w'+i).style.opacity=o;$('w'+i).style.transform=`scale(${s})`});
+ }
+};
+</script></body></html>

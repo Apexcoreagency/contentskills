@@ -1,0 +1,10 @@
+{
+  "name": "apexcore-cinematic-edit-tools",
+  "private": true,
+  "description": "Frame-by-frame HTML plate rendering for the ApexCore cinematic edit (fonts only; Playwright comes from the environment).",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/caveat": "^5.0.0"
+  }
+}

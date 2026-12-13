@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#wrap{position:absolute;left:0;width:1080px;overflow:hidden;background:#000}
+#img{position:absolute;left:50%;top:50%;will-change:transform}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+.band::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 80px 30px rgba(0,0,0,.6)}
+</style></head><body>
+<div id="wrap"><img id="img"></div><div id="vig"></div>
+<script>
+const q=new URLSearchParams(location.hash.slice(1));
+const src=q.get('img'), D=+q.get('dur'), mode=q.get('mode')||'full', dir=q.get('dir')||'in', sat=q.get('sat')||'0';
+const wrap=document.getElementById('wrap'), img=document.getElementById('img');
+window.ready=false; img.onload=()=>{
+  const iw=img.naturalWidth, ih=img.naturalHeight;
+  let W,H;
+  if(mode==='band'){W=1080;H=800;wrap.style.top=(960-H/2)+'px';wrap.style.height=H+'px';wrap.className='band'}
+  else{W=1080;H=1920;wrap.style.top='0';wrap.style.height='1920px'}
+  const s=Math.max(W/iw,H/ih); img.style.width=iw*s+'px'; img.style.height=ih*s+'px';
+  img.style.filter=`grayscale(${1-sat}) contrast(1.08) brightness(.92)`;
+  window.ready=true};
+img.src=src; // absolute file path or path relative to this template
+const ease=x=>-(Math.cos(Math.PI*x)-1)/2;
+window.render=t=>{const x=ease(Math.min(1,t/D));
+  let s0=1.04,s1=1.14,dx0=0,dx1=0,dy0=0,dy1=0;
+  if(dir==='out'){[s0,s1]=[1.15,1.04]}
+  if(dir==='left'){dx0=25;dx1=-25;s0=s1=1.12}
+  if(dir==='right'){dx0=-25;dx1=25;s0=s1=1.12}
+  if(dir==='up'){dy0=30;dy1=-30;s0=1.10;s1=1.14}
+  const s=s0+(s1-s0)*x, dx=dx0+(dx1-dx0)*x, dy=dy0+(dy1-dy0)*x;
+  img.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${s})`;};
+</script></body></html>

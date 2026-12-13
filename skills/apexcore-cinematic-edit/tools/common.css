@@ -1,0 +1,8 @@
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;font-style:italic;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-italic.woff2)}
+@font-face{font-family:Mont;font-weight:300;font-style:italic;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-300-italic.woff2)}
+@font-face{font-family:Int;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Int;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+:root{--navy:#00081C;--panel:#001039;--blue:#0272FC;--gold:#F8B314;--dgold:#CB7A03;--white:#F7F7F7;--red:#E5484D}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}

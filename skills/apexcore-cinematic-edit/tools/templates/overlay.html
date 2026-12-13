@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><style>
+@font-face{font-family:IntI;font-weight:500;font-style:italic;src:url(../node_modules/@fontsource/inter/files/inter-latin-500-italic.woff2)}
+@font-face{font-family:IntI;font-weight:400;font-style:italic;src:url(../node_modules/@fontsource/inter/files/inter-latin-400-italic.woff2)}
+@font-face{font-family:IntI;font-weight:700;font-style:italic;src:url(../node_modules/@fontsource/inter/files/inter-latin-700-italic.woff2)}
+@font-face{font-family:Cav;font-weight:700;src:url(../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+#card{position:absolute;inset:0;display:none}
+#cap{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;text-align:center;transform:translateY(-50%)}
+.sm{font:400 italic 42px/1.15 IntI;color:rgba(255,255,255,.9);letter-spacing:-.005em;min-height:0;white-space:nowrap}
+.sm span{display:inline-block;margin:0 .14em}
+.key{font:500 italic 150px/1.0 IntI;letter-spacing:-.045em;color:#fff;white-space:nowrap;padding:0 .12em}
+#cap .sm,#cap .key{text-shadow:0 4px 28px rgba(0,0,0,.55)}
+.inv .sm{color:rgba(0,8,28,.85)} .inv .key{color:#00081C} .inv .sm,.inv .key{text-shadow:none!important}
+#col{display:flex;gap:6px;align-items:center;margin:8px 0}
+#col b{display:inline-block;font-size:84px;line-height:1;padding:8px 10px 6px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#hooktag{position:absolute;top:255px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px;font:800 30px Mont;letter-spacing:.22em;color:#F8B314;opacity:0}
+#hooktag i{display:block;width:70px;height:2px;background:#F8B314}
+#cta{position:absolute;top:230px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:22px 40px;border-radius:60px;background:rgba(0,8,28,.85);border:2px solid #0272FC;color:#F7F7F7;font:800 36px Mont;opacity:0;white-space:nowrap;box-shadow:0 0 40px rgba(2,114,252,.35)}
+#cta span{color:#F8B314}
+</style></head><body>
+<div id="card"></div>
+<div id="hooktag"><i></i>DON'T AUTOMATE YET<i></i></div>
+<div id="cap"><div class="sm" id="pre"></div><div id="keyw"></div><div class="sm" id="post"></div></div>
+<div id="cta">Follow for Part 2 <span>→</span></div>
+<script src="groups.js"></script><script src="../ease.js"></script><script>
+const $=id=>document.getElementById(id);
+const CARDS=[[6.63,8.23,'b'],[35.40,38.23,'w'],[108.23,109.90,'b'],[152.87,154.10,'w']];
+const LOW=[[13.93,17.30],[63.45,66.70],[76.20,84.05],[138.95,142.03]];
+const COL={white:'#FFFFFF',gold:'#F8B314',blue:'#4DA3FF'};
+const TILES=[['#F7F7F7','#00081C',"900 84px Mont",-4],['#00081C','#F7F7F7',"700 84px 'DejaVu Serif'",3],['#F8B314','#00081C',"800 88px 'JetBrains Mono'",-2],
+ ['#0272FC','#F7F7F7',"900 italic 84px Mont",5],['#F7F7F7','#00081C',"700 italic 90px 'DejaVu Serif'",-6],['#111','#F8B314',"900 84px Inter",2],['#E8E2D0','#111',"700 96px Cav",-3]];
+let built=-1;
+function build(gi){
+  const g=G[gi]; built=gi; const k=g.k, w=g.words;
+  $('pre').innerHTML=w.slice(0,k).map(x=>`<span>${x.w}</span>`).join('');
+  $('post').innerHTML=w.slice(k+(g.collage?2:1)).map(x=>`<span>${x.w}</span>`).join('');
+  if(g.collage){
+    let h='<div id="col">';let n=0;
+    for(const ch of g.collage){ if(ch===' '){h+='<i style="width:26px"></i>';continue}
+      const T=TILES[(n*3+1)%TILES.length]; n++;
+      h+=`<b style="background:${T[0]};color:${T[1]};font:${T[2]};transform:rotate(${T[3]}deg)">${ch}</b>`}
+    $('keyw').innerHTML=h+'</div>';
+  } else {
+    const kw=w[k].w, len=kw.length; const fs=Math.min(150, 960/(len*0.56));
+    $('keyw').innerHTML=`<div class="key" style="font-size:${fs}px;color:${COL[g.col]}">${kw}</div>`;
+  }
+}
+function wordIn(el,t,ts,big){const x=E(seg(t,ts-0.02,ts+(big?0.2:0.12)));
+  el.style.opacity=x; el.style.filter=big?`blur(${(1-x)*10}px)`:'none';
+  el.style.transform=big?`scale(${1.1-0.1*x})`:`translateY(${(1-x)*8}px)`;}
+window.render=t=>{
+  // card
+  const c=CARDS.find(c=>t>=c[0]&&t<c[1]); const card=$('card');
+  if(c){card.style.display='block';card.style.background=c[2]==='b'?'radial-gradient(ellipse at 50% 50%,#0d0f14,#000 75%)':'radial-gradient(ellipse at 50% 50%,#ffffff,#e9e9ea 80%)'}
+  else card.style.display='none';
+  $('cap').className=c&&c[2]==='w'?'inv':'';
+  const low=LOW.some(r=>t>=r[0]&&t<r[1]);
+  $('cap').style.top=(c?960:t<6.63?1465:1400)+'px';
+  // caption group
+  const gi=G.findIndex(g=>t>=g.t0&&t<g.t1);
+  if(gi<0){$('cap').style.opacity=0}else{
+    $('cap').style.opacity=1; if(gi!==built) build(gi);
+    const g=G[gi],k=g.k;
+    const pre=[...$('pre').children], post=[...$('post').children];
+    pre.forEach((el,j)=>wordIn(el,t,g.words[j].ts,false));
+    post.forEach((el,j)=>wordIn(el,t,g.words[k+(g.collage?2:1)+j].ts,false));
+    if(g.collage){[...$('keyw').querySelectorAll('b')].forEach((el,j)=>{const x=E(seg(t,g.words[k].ts+j*0.05,g.words[k].ts+j*0.05+0.12));el.style.opacity=x;el.style.scale=0.6+0.4*x})}
+    else {const kd=$('keyw').firstChild; wordIn(kd,t,g.words[k].ts,true); if(c&&c[2]==='w') kd.style.color=g.col==='gold'?'#CB7A03':'#00081C'; else kd.style.color=COL[g.col];}
+  }
+  $('hooktag').style.opacity=E(seg(t,0.15,0.5))*(1-seg(t,6.3,6.6));
+  const ct=E(seg(t,163.3,163.7)); $('cta').style.opacity=ct; $('cta').style.transform=`translateX(-50%) translateY(${(1-ct)*30}px)`;
+};
+</script></body></html>
